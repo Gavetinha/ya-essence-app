@@ -1,10 +1,10 @@
 {
   "roots": [
-    "ya_essence"
+    "ya_essence_final"
   ],
   "packages": [
     {
-      "name": "ya_essence",
+      "name": "ya_essence_final",
       "version": "1.0.0+1",
       "dependencies": [
         "flutter",
@@ -39,15 +39,6 @@
         "stream_channel",
         "test_api",
         "vector_math"
-      ]
-    },
-    {
-      "name": "intl",
-      "version": "0.19.0",
-      "dependencies": [
-        "clock",
-        "meta",
-        "path"
       ]
     },
     {
@@ -499,6 +490,15 @@
       "version": "0.6.2",
       "dependencies": [
         "ffi",
+        "meta",
+        "path"
+      ]
+    },
+    {
+      "name": "intl",
+      "version": "0.18.1",
+      "dependencies": [
+        "clock",
         "meta",
         "path"
       ]

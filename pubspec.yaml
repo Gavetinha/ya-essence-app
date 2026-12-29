@@ -1,5 +1,5 @@
-name: ya_essence
-description: YA Essence App de celular
+name: ya_essence_final
+description: YA Essence - Vendas simples e elegantes
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -9,8 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  intl: ^0.18.0
   shared_preferences: ^2.2.2
-  intl: ^0.19.0
 
 dev_dependencies:
   flutter_test:
@@ -20,4 +20,4 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/
+    - assets/logo.png
