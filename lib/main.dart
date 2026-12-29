@@ -6,9 +6,27 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('pt_BR');
-  runApp(const YaApp());
+  try {
+    WidgetsFlutterBinding.ensureInitialized();
+    await initializeDateFormatting('pt_BR');
+    runApp(const YaApp());
+  } catch (e, stack) {
+    runApp(
+      MaterialApp(
+        home: Scaffold(
+          body: Padding(
+            padding: const EdgeInsets.all(20),
+            child: SingleChildScrollView(
+              child: Text(
+                'ERRO:\n\n$e\n\n$stack',
+                style: const TextStyle(fontSize: 14),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 String reais(double v) {
