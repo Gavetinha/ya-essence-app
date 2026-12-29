@@ -9,14 +9,16 @@ const Color rosaFundo = Color(0xFFFFF5F8);
 const Color roseEscuro = Color(0xFFC2185B);
 const Color rosaPrincipal = Color(0xFFF06292);
 
-// MODELOS
-
 class Cliente {
   String nome;
   String cidade;
   String celular;
 
-  Cliente({required this.nome, required this.cidade, required this.celular});
+  Cliente({
+    required this.nome,
+    required this.cidade,
+    required this.celular,
+  });
 }
 
 class Produto {
@@ -49,8 +51,6 @@ class Venda {
   });
 }
 
-// APP PRINCIPAL
-
 class YaEssenceApp extends StatelessWidget {
   const YaEssenceApp({super.key});
 
@@ -62,7 +62,9 @@ class YaEssenceApp extends StatelessWidget {
       theme: ThemeData(
         primaryColor: rosaPrincipal,
         scaffoldBackgroundColor: rosaFundo,
-        colorScheme: ColorScheme.fromSeed(seedColor: rosaPrincipal),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: rosaPrincipal,
+        ),
         useMaterial3: true,
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
@@ -77,7 +79,9 @@ class YaEssenceApp extends StatelessWidget {
         outlinedButtonTheme: OutlinedButtonThemeData(
           style: OutlinedButton.styleFrom(
             foregroundColor: roseEscuro,
-            side: const BorderSide(color: roseEscuro),
+            side: const BorderSide(
+              color: roseEscuro,
+            ),
             minimumSize: const Size(double.infinity, 56),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(14),
@@ -105,14 +109,37 @@ class _HomePageState extends State<HomePage> {
   int abaAtual = 0;
 
   List<Cliente> clientes = [
-    Cliente(nome: 'Maria Silva', cidade: 'Uiraúna', celular: '(83) 99999-0000'),
-    Cliente(nome: 'Ana Souza', cidade: 'Sousa', celular: '(83) 98888-1111'),
+    Cliente(
+      nome: 'Maria Silva',
+      cidade: 'Uiraúna',
+      celular: '(83) 99999-0000',
+    ),
+    Cliente(
+      nome: 'Ana Souza',
+      cidade: 'Sousa',
+      celular: '(83) 98888-1111',
+    ),
   ];
 
   List<Produto> produtos = [
-    Produto(nome: 'Perfume YA 01', preco: 89.90, quantidade: 10, categoria: 'Perfume'),
-    Produto(nome: 'Body Splash', preco: 49.90, quantidade: 15, categoria: 'Body Splash'),
-    Produto(nome: 'Hidratante', preco: 39.90, quantidade: 8, categoria: 'Hidratante'),
+    Produto(
+      nome: 'Perfume YA 01',
+      preco: 89.90,
+      quantidade: 10,
+      categoria: 'Perfume',
+    ),
+    Produto(
+      nome: 'Body Splash',
+      preco: 49.90,
+      quantidade: 15,
+      categoria: 'Body Splash',
+    ),
+    Produto(
+      nome: 'Hidratante',
+      preco: 39.90,
+      quantidade: 8,
+      categoria: 'Hidratante',
+    ),
   ];
 
   List<Venda> vendas = [];
@@ -120,8 +147,6 @@ class _HomePageState extends State<HomePage> {
   Cliente? clienteSel;
   Produto? produtoSel;
   int qtdVenda = 1;
-
-  // MENSAGEM
 
   void msg(String texto) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -141,32 +166,41 @@ class _HomePageState extends State<HomePage> {
     return total;
   }
 
-  // CLIENTES
-
   void selecionarCliente() {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(28),
+        ),
       ),
       builder: (BuildContext ctx) {
         return SafeArea(
           child: Container(
-            constraints: const BoxConstraints(maxHeight: 600),
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+            constraints: const BoxConstraints(
+              maxHeight: 600,
+            ),
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
                   'Vender para quem?',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(
+                  height: 16,
+                ),
                 Expanded(
                   child: clientes.isEmpty
                       ? const Center(
-                          child: Text('Nenhuma cliente ainda'),
+                          child: Text(
+                            'Nenhuma cliente ainda',
+                          ),
                         )
                       : ListView.builder(
                           itemCount: clientes.length,
@@ -177,7 +211,10 @@ class _HomePageState extends State<HomePage> {
                               child: ListTile(
                                 leading: const CircleAvatar(
                                   backgroundColor: rosaCard,
-                                  child: Icon(Icons.person, color: roseEscuro),
+                                  child: Icon(
+                                    Icons.person,
+                                    color: roseEscuro,
+                                  ),
                                 ),
                                 title: Text(
                                   cl.nome,
@@ -185,7 +222,9 @@ class _HomePageState extends State<HomePage> {
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                subtitle: Text('${cl.cidade} - ${cl.celular}'),
+                                subtitle: Text(
+                                  '${cl.cidade} - ${cl.celular}',
+                                ),
                                 onTap: () {
                                   setState(() {
                                     clienteSel = cl;
@@ -198,7 +237,9 @@ class _HomePageState extends State<HomePage> {
                           },
                         ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(
+                  height: 16,
+                ),
                 SizedBox(
                   width: double.infinity,
                   height: 56,
@@ -207,11 +248,17 @@ class _HomePageState extends State<HomePage> {
                       Navigator.pop(ctx);
                       formCliente();
                     },
-                    icon: const Icon(Icons.person_add),
-                    label: const Text('Cadastrar nova cliente'),
+                    icon: const Icon(
+                      Icons.person_add,
+                    ),
+                    label: const Text(
+                      'Cadastrar nova cliente',
+                    ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(
+                  height: 20,
+                ),
               ],
             ),
           ),
@@ -229,7 +276,9 @@ class _HomePageState extends State<HomePage> {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(28),
+        ),
       ),
       builder: (BuildContext ctx) {
         return SafeArea(
@@ -238,7 +287,7 @@ class _HomePageState extends State<HomePage> {
               left: 20,
               right: 20,
               top: 20,
-              bottom: MediaQuery.of(ctx).viewInsets.bottom + 32,
+              bottom: MediaQuery.of(ctx).viewInsets.bottom + 40,
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -246,37 +295,54 @@ class _HomePageState extends State<HomePage> {
               children: [
                 const Text(
                   'Nova Cliente',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(
+                  height: 20,
+                ),
                 TextField(
                   controller: nomeCtrl,
                   decoration: const InputDecoration(
                     labelText: 'Nome da cliente',
                     border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.person),
+                    prefixIcon: Icon(
+                      Icons.person,
+                    ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(
+                  height: 12,
+                ),
                 TextField(
                   controller: cidadeCtrl,
                   decoration: const InputDecoration(
                     labelText: 'Cidade',
                     border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.location_city),
+                    prefixIcon: Icon(
+                      Icons.location_city,
+                    ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(
+                  height: 12,
+                ),
                 TextField(
                   controller: celularCtrl,
                   keyboardType: TextInputType.phone,
                   decoration: const InputDecoration(
                     labelText: 'Celular / WhatsApp',
                     border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.phone),
+                    prefixIcon: Icon(
+                      Icons.phone,
+                    ),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(
+                  height: 20,
+                ),
                 SizedBox(
                   width: double.infinity,
                   height: 56,
@@ -302,11 +368,15 @@ class _HomePageState extends State<HomePage> {
                     },
                     child: const Text(
                       'Salvar Cliente',
-                      style: TextStyle(fontSize: 16),
+                      style: TextStyle(
+                        fontSize: 16,
+                      ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(
+                  height: 20,
+                ),
               ],
             ),
           ),
@@ -314,8 +384,6 @@ class _HomePageState extends State<HomePage> {
       },
     );
   }
-
-  // PRODUTOS
 
   void formProduto() {
     final TextEditingController nomeCtrl = TextEditingController();
@@ -327,7 +395,9 @@ class _HomePageState extends State<HomePage> {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(28),
+        ),
       ),
       builder: (BuildContext ctx) {
         return StatefulBuilder(
@@ -338,7 +408,7 @@ class _HomePageState extends State<HomePage> {
                   left: 20,
                   right: 20,
                   top: 20,
-                  bottom: MediaQuery.of(ctx2).viewInsets.bottom + 32,
+                  bottom: MediaQuery.of(ctx2).viewInsets.bottom + 40,
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -346,38 +416,57 @@ class _HomePageState extends State<HomePage> {
                   children: [
                     const Text(
                       'Novo Produto',
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(
+                      height: 20,
+                    ),
                     TextField(
                       controller: nomeCtrl,
                       decoration: const InputDecoration(
                         labelText: 'Nome do produto',
                         border: OutlineInputBorder(),
-                        prefixIcon: Icon(Icons.shopping_bag),
+                        prefixIcon: Icon(
+                          Icons.shopping_bag,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(
+                      height: 12,
+                    ),
                     TextField(
                       controller: precoCtrl,
-                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
                       decoration: const InputDecoration(
                         labelText: 'Preço (ex: 89.90)',
                         border: OutlineInputBorder(),
-                        prefixIcon: Icon(Icons.attach_money),
+                        prefixIcon: Icon(
+                          Icons.attach_money,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(
+                      height: 12,
+                    ),
                     TextField(
                       controller: qtdCtrl,
                       keyboardType: TextInputType.number,
                       decoration: const InputDecoration(
                         labelText: 'Quantidade em estoque',
                         border: OutlineInputBorder(),
-                        prefixIcon: Icon(Icons.inventory),
+                        prefixIcon: Icon(
+                          Icons.inventory,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(
+                      height: 12,
+                    ),
                     DropdownButtonFormField<String>(
                       value: categoriaSel,
                       decoration: const InputDecoration(
@@ -385,10 +474,22 @@ class _HomePageState extends State<HomePage> {
                         border: OutlineInputBorder(),
                       ),
                       items: const [
-                        DropdownMenuItem(value: 'Perfume', child: Text('Perfume')),
-                        DropdownMenuItem(value: 'Body Splash', child: Text('Body Splash')),
-                        DropdownMenuItem(value: 'Hidratante', child: Text('Hidratante')),
-                        DropdownMenuItem(value: 'Kit', child: Text('Kit')),
+                        DropdownMenuItem(
+                          value: 'Perfume',
+                          child: Text('Perfume'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Body Splash',
+                          child: Text('Body Splash'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Hidratante',
+                          child: Text('Hidratante'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'Kit',
+                          child: Text('Kit'),
+                        ),
                       ],
                       onChanged: (String? v) {
                         if (v != null) {
@@ -398,7 +499,9 @@ class _HomePageState extends State<HomePage> {
                         }
                       },
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(
+                      height: 20,
+                    ),
                     SizedBox(
                       width: double.infinity,
                       height: 56,
@@ -408,8 +511,10 @@ class _HomePageState extends State<HomePage> {
                             msg('Digite o nome do produto');
                             return;
                           }
-                          final double preco =
-                              double.tryParse(precoCtrl.text.replaceAll(',', '.')) ?? 0;
+                          final double preco = double.tryParse(
+                                precoCtrl.text.replaceAll(',', '.'),
+                              ) ??
+                              0;
                           final int qtd = int.tryParse(qtdCtrl.text) ?? 0;
                           setState(() {
                             produtos.add(
@@ -426,11 +531,15 @@ class _HomePageState extends State<HomePage> {
                         },
                         child: const Text(
                           'Salvar Produto',
-                          style: TextStyle(fontSize: 16),
+                          style: TextStyle(
+                            fontSize: 16,
+                          ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(
+                      height: 20,
+                    ),
                   ],
                 ),
               ),
@@ -440,8 +549,6 @@ class _HomePageState extends State<HomePage> {
       },
     );
   }
-
-  // VENDAS
 
   void iniciarVenda() {
     if (clientes.isEmpty) {
@@ -461,21 +568,30 @@ class _HomePageState extends State<HomePage> {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(28),
+        ),
       ),
       builder: (BuildContext ctx) {
         return SafeArea(
           child: Container(
-            constraints: const BoxConstraints(maxHeight: 600),
-            padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+            constraints: const BoxConstraints(
+              maxHeight: 600,
+            ),
+            padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
                   'Escolher produto',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(
+                  height: 16,
+                ),
                 Expanded(
                   child: ListView.builder(
                     itemCount: produtos.length,
@@ -486,11 +602,16 @@ class _HomePageState extends State<HomePage> {
                         child: ListTile(
                           leading: const CircleAvatar(
                             backgroundColor: rosaCard,
-                            child: Icon(Icons.spa, color: roseEscuro),
+                            child: Icon(
+                              Icons.spa,
+                              color: roseEscuro,
+                            ),
                           ),
                           title: Text(
                             p.nome,
-                            style: const TextStyle(fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                           subtitle: Text(
                             'R\$ ${p.preco.toStringAsFixed(2)} - Estoque: ${p.quantidade}',
@@ -512,7 +633,9 @@ class _HomePageState extends State<HomePage> {
                     },
                   ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(
+                  height: 20,
+                ),
               ],
             ),
           ),
@@ -530,7 +653,9 @@ class _HomePageState extends State<HomePage> {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(28),
+        ),
       ),
       builder: (BuildContext ctx) {
         return StatefulBuilder(
@@ -538,16 +663,21 @@ class _HomePageState extends State<HomePage> {
             final double total = produtoSel!.preco * qtdVenda;
             return SafeArea(
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 40),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text(
                       'Finalizar Venda',
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(
+                      height: 16,
+                    ),
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(16),
@@ -560,22 +690,37 @@ class _HomePageState extends State<HomePage> {
                         children: [
                           Text(
                             'Cliente: ${clienteSel!.nome}',
-                            style: const TextStyle(fontWeight: FontWeight.bold),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
-                          const SizedBox(height: 4),
-                          Text('Produto: ${produtoSel!.nome}'),
-                          const SizedBox(height: 4),
-                          Text('Preço: R\$ ${produtoSel!.preco.toStringAsFixed(2)}'),
+                          const SizedBox(
+                            height: 4,
+                          ),
+                          Text(
+                            'Produto: ${produtoSel!.nome}',
+                          ),
+                          const SizedBox(
+                            height: 4,
+                          ),
+                          Text(
+                            'Preço: R\$ ${produtoSel!.preco.toStringAsFixed(2)}',
+                          ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(
+                      height: 16,
+                    ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
                           'Quantidade:',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         Row(
                           children: [
@@ -587,11 +732,18 @@ class _HomePageState extends State<HomePage> {
                                   });
                                 }
                               },
-                              icon: const Icon(Icons.remove_circle, color: roseEscuro, size: 32),
+                              icon: const Icon(
+                                Icons.remove_circle,
+                                color: roseEscuro,
+                                size: 32,
+                              ),
                             ),
                             Text(
                               '$qtdVenda',
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
                             IconButton(
                               onPressed: () {
@@ -603,18 +755,30 @@ class _HomePageState extends State<HomePage> {
                                   msg('Estoque máximo!');
                                 }
                               },
-                              icon: const Icon(Icons.add_circle, color: roseEscuro, size: 32),
+                              icon: const Icon(
+                                Icons.add_circle,
+                                color: roseEscuro,
+                                size: 32,
+                              ),
                             ),
                           ],
                         ),
                       ],
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(
+                      height: 16,
+                    ),
                     Text(
                       'Total: R\$ ${total.toStringAsFixed(2)}',
-                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: roseEscuro),
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: roseEscuro,
+                      ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(
+                      height: 20,
+                    ),
                     SizedBox(
                       width: double.infinity,
                       height: 56,
@@ -637,14 +801,20 @@ class _HomePageState extends State<HomePage> {
                           Navigator.pop(ctx2);
                           msg('Venda finalizada com sucesso! 🎉');
                         },
-                        icon: const Icon(Icons.check),
+                        icon: const Icon(
+                          Icons.check,
+                        ),
                         label: const Text(
                           'Confirmar Venda',
-                          style: TextStyle(fontSize: 16),
+                          style: TextStyle(
+                            fontSize: 16,
+                          ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(
+                      height: 20,
+                    ),
                   ],
                 ),
               ),
@@ -654,8 +824,6 @@ class _HomePageState extends State<HomePage> {
       },
     );
   }
-
-  // TELAS
 
   Widget telaInicio() {
     return SafeArea(
@@ -671,26 +839,39 @@ class _HomePageState extends State<HomePage> {
                   backgroundColor: rosaPrincipal,
                   child: Text(
                     'YA',
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 20),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 20,
+                    ),
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(
+                  width: 12,
+                ),
                 const Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Olá, Laninha! 💖',
-                      style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     Text(
                       'YA Essence - Perfumaria',
-                      style: TextStyle(color: Colors.grey),
+                      style: TextStyle(
+                        color: Colors.grey,
+                      ),
                     ),
                   ],
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(
+              height: 24,
+            ),
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
@@ -703,22 +884,36 @@ class _HomePageState extends State<HomePage> {
                 children: [
                   const Text(
                     'Total em Vendas',
-                    style: TextStyle(color: Colors.white70),
+                    style: TextStyle(
+                      color: Colors.white70,
+                    ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(
+                    height: 4,
+                  ),
                   Text(
                     'R\$ ${totalVendas.toStringAsFixed(2)}',
-                    style: const TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(
+                    height: 4,
+                  ),
                   Text(
                     '${vendas.length} vendas realizadas',
-                    style: const TextStyle(color: Colors.white70),
+                    style: const TextStyle(
+                      color: Colors.white70,
+                    ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(
+              height: 20,
+            ),
             Row(
               children: [
                 Expanded(
@@ -728,7 +923,9 @@ class _HomePageState extends State<HomePage> {
                     Icons.people,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(
+                  width: 12,
+                ),
                 Expanded(
                   child: _cardResumo(
                     'Produtos',
@@ -738,22 +935,38 @@ class _HomePageState extends State<HomePage> {
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(
+              height: 24,
+            ),
             const Text(
               'Acesso rápido',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(
+              height: 12,
+            ),
             SizedBox(
               width: double.infinity,
               height: 56,
               child: ElevatedButton.icon(
                 onPressed: iniciarVenda,
-                icon: const Icon(Icons.point_of_sale),
-                label: const Text('Nova Venda', style: TextStyle(fontSize: 16)),
+                icon: const Icon(
+                  Icons.point_of_sale,
+                ),
+                label: const Text(
+                  'Nova Venda',
+                  style: TextStyle(
+                    fontSize: 16,
+                  ),
+                ),
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(
+              height: 12,
+            ),
             SizedBox(
               width: double.infinity,
               height: 56,
@@ -763,16 +976,30 @@ class _HomePageState extends State<HomePage> {
                     abaAtual = 2;
                   });
                 },
-                icon: const Icon(Icons.inventory),
-                label: const Text('Ver Estoque', style: TextStyle(fontSize: 16)),
+                icon: const Icon(
+                  Icons.inventory,
+                ),
+                label: const Text(
+                  'Ver Estoque',
+                  style: TextStyle(
+                    fontSize: 16,
+                  ),
+                ),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(
+              height: 20,
+            ),
             const Text(
               'Últimas Vendas',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(
+              height: 12,
+            ),
             if (vendas.isEmpty)
               Container(
                 width: double.infinity,
@@ -782,7 +1009,9 @@ class _HomePageState extends State<HomePage> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: const Center(
-                  child: Text('Nenhuma venda ainda. Bora vender! 💖'),
+                  child: Text(
+                    'Nenhuma venda ainda. Bora vender! 💖',
+                  ),
                 ),
               )
             else
@@ -792,18 +1021,30 @@ class _HomePageState extends State<HomePage> {
                   child: ListTile(
                     leading: const CircleAvatar(
                       backgroundColor: rosaCard,
-                      child: Icon(Icons.receipt, color: roseEscuro),
+                      child: Icon(
+                        Icons.receipt,
+                        color: roseEscuro,
+                      ),
                     ),
-                    title: Text('${v.produtoNome} x${v.quantidade}'),
-                    subtitle: Text(v.clienteNome),
+                    title: Text(
+                      '${v.produtoNome} x${v.quantidade}',
+                    ),
+                    subtitle: Text(
+                      v.clienteNome,
+                    ),
                     trailing: Text(
                       'R\$ ${v.total.toStringAsFixed(2)}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, color: roseEscuro),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: roseEscuro,
+                      ),
                     ),
                   ),
                 );
               }),
-            const SizedBox(height: 20),
+            const SizedBox(
+              height: 20,
+            ),
           ],
         ),
       ),
@@ -820,13 +1061,26 @@ class _HomePageState extends State<HomePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icone, color: roseEscuro),
-          const SizedBox(height: 8),
+          Icon(
+            icone,
+            color: roseEscuro,
+          ),
+          const SizedBox(
+            height: 8,
+          ),
           Text(
             valor,
-            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            style: const TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-          Text(titulo, style: const TextStyle(color: Colors.grey)),
+          Text(
+            titulo,
+            style: const TextStyle(
+              color: Colors.grey,
+            ),
+          ),
         ],
       ),
     );
@@ -843,21 +1097,34 @@ class _HomePageState extends State<HomePage> {
               children: [
                 const Text(
                   'Vendas',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(
+                  height: 8,
+                ),
                 Text(
                   'Total: R\$ ${totalVendas.toStringAsFixed(2)} - ${vendas.length} vendas',
-                  style: const TextStyle(color: Colors.grey),
+                  style: const TextStyle(
+                    color: Colors.grey,
+                  ),
                 ),
               ],
             ),
           ),
           Expanded(
             child: vendas.isEmpty
-                ? const Center(child: Text('Nenhuma venda ainda'))
+                ? const Center(
+                    child: Text(
+                      'Nenhuma venda ainda',
+                    ),
+                  )
                 : ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                    ),
                     itemCount: vendas.length,
                     itemBuilder: (_, int i) {
                       final Venda v = vendas[vendas.length - 1 - i];
@@ -866,13 +1133,23 @@ class _HomePageState extends State<HomePage> {
                         child: ListTile(
                           leading: const CircleAvatar(
                             backgroundColor: rosaCard,
-                            child: Icon(Icons.receipt, color: roseEscuro),
+                            child: Icon(
+                              Icons.receipt,
+                              color: roseEscuro,
+                            ),
                           ),
-                          title: Text('${v.produtoNome} x${v.quantidade}'),
-                          subtitle: Text(v.clienteNome),
+                          title: Text(
+                            '${v.produtoNome} x${v.quantidade}',
+                          ),
+                          subtitle: Text(
+                            v.clienteNome,
+                          ),
                           trailing: Text(
                             'R\$ ${v.total.toStringAsFixed(2)}',
-                            style: const TextStyle(fontWeight: FontWeight.bold, color: roseEscuro),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: roseEscuro,
+                            ),
                           ),
                         ),
                       );
@@ -880,7 +1157,7 @@ class _HomePageState extends State<HomePage> {
                   ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
             child: SizedBox(
               width: double.infinity,
               height: 56,
@@ -892,8 +1169,15 @@ class _HomePageState extends State<HomePage> {
                     escolherProduto();
                   }
                 },
-                icon: const Icon(Icons.add),
-                label: const Text('Nova Venda', style: TextStyle(fontSize: 16)),
+                icon: const Icon(
+                  Icons.add,
+                ),
+                label: const Text(
+                  'Nova Venda',
+                  style: TextStyle(
+                    fontSize: 16,
+                  ),
+                ),
               ),
             ),
           ),
@@ -912,13 +1196,18 @@ class _HomePageState extends State<HomePage> {
               alignment: Alignment.centerLeft,
               child: Text(
                 'Estoque',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
           Expanded(
             child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20,
+              ),
               itemCount: produtos.length,
               itemBuilder: (_, int i) {
                 final Produto p = produtos[i];
@@ -927,13 +1216,26 @@ class _HomePageState extends State<HomePage> {
                   child: ListTile(
                     leading: const CircleAvatar(
                       backgroundColor: rosaCard,
-                      child: Icon(Icons.spa, color: roseEscuro),
+                      child: Icon(
+                        Icons.spa,
+                        color: roseEscuro,
+                      ),
                     ),
-                    title: Text(p.nome, style: const TextStyle(fontWeight: FontWeight.bold)),
-                    subtitle: Text('${p.categoria} - Estoque: ${p.quantidade}'),
+                    title: Text(
+                      p.nome,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    subtitle: Text(
+                      '${p.categoria} - Estoque: ${p.quantidade}',
+                    ),
                     trailing: Text(
                       'R\$ ${p.preco.toStringAsFixed(2)}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, color: roseEscuro),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: roseEscuro,
+                      ),
                     ),
                   ),
                 );
@@ -941,14 +1243,21 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
             child: SizedBox(
               width: double.infinity,
               height: 56,
               child: ElevatedButton.icon(
                 onPressed: formProduto,
-                icon: const Icon(Icons.add),
-                label: const Text('Novo Produto', style: TextStyle(fontSize: 16)),
+                icon: const Icon(
+                  Icons.add,
+                ),
+                label: const Text(
+                  'Novo Produto',
+                  style: TextStyle(
+                    fontSize: 16,
+                  ),
+                ),
               ),
             ),
           ),
@@ -967,13 +1276,18 @@ class _HomePageState extends State<HomePage> {
               alignment: Alignment.centerLeft,
               child: Text(
                 'Clientes',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
           Expanded(
             child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20,
+              ),
               itemCount: clientes.length,
               itemBuilder: (_, int i) {
                 final Cliente c = clientes[i];
@@ -982,24 +1296,41 @@ class _HomePageState extends State<HomePage> {
                   child: ListTile(
                     leading: const CircleAvatar(
                       backgroundColor: rosaCard,
-                      child: Icon(Icons.person, color: roseEscuro),
+                      child: Icon(
+                        Icons.person,
+                        color: roseEscuro,
+                      ),
                     ),
-                    title: Text(c.nome, style: const TextStyle(fontWeight: FontWeight.bold)),
-                    subtitle: Text('${c.cidade} - ${c.celular}'),
+                    title: Text(
+                      c.nome,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    subtitle: Text(
+                      '${c.cidade} - ${c.celular}',
+                    ),
                   ),
                 );
               },
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
             child: SizedBox(
               width: double.infinity,
               height: 56,
               child: ElevatedButton.icon(
                 onPressed: formCliente,
-                icon: const Icon(Icons.person_add),
-                label: const Text('Nova Cliente', style: TextStyle(fontSize: 16)),
+                icon: const Icon(
+                  Icons.person_add,
+                ),
+                label: const Text(
+                  'Nova Cliente',
+                  style: TextStyle(
+                    fontSize: 16,
+                  ),
+                ),
               ),
             ),
           ),
@@ -1014,7 +1345,9 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: const Text(
           'YA Essence 💖',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
         ),
         backgroundColor: rosaPrincipal,
         foregroundColor: Colors.white,
@@ -1039,10 +1372,30 @@ class _HomePageState extends State<HomePage> {
             });
           },
           items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Início'),
-            BottomNavigationBarItem(icon: Icon(Icons.point_of_sale), label: 'Vendas'),
-            BottomNavigationBarItem(icon: Icon(Icons.inventory), label: 'Estoque'),
-            BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Clientes'),
+            BottomNavigationBarItem(
+              icon: Icon(
+                Icons.home,
+              ),
+              label: 'Início',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(
+                Icons.point_of_sale,
+              ),
+              label: 'Vendas',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(
+                Icons.inventory,
+              ),
+              label: 'Estoque',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(
+                Icons.people,
+              ),
+              label: 'Clientes',
+            ),
           ],
         ),
       ),
@@ -1055,8 +1408,12 @@ class _HomePageState extends State<HomePage> {
                   escolherProduto();
                 }
               },
-              icon: const Icon(Icons.add),
-              label: const Text('Vender'),
+              icon: const Icon(
+                Icons.add,
+              ),
+              label: const Text(
+                'Vender',
+              ),
             )
           : null,
     );
